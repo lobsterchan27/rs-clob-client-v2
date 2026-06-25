@@ -116,7 +116,7 @@ pub fn orderbook_summary_hash(orderbook: &OrderBookSummaryResponse) -> String {
     json.push('{');
     let _ = write!(json, "\"market\":\"{}\"", orderbook.market);
 
-    let asset_id_json = serde_json::to_string(&orderbook.asset_id).unwrap_or_default();
+    let asset_id_json = serde_json::to_string(&orderbook.asset_id.to_string()).unwrap_or_default();
     let _ = write!(json, ",\"asset_id\":{asset_id_json}");
     let _ = write!(
         json,
